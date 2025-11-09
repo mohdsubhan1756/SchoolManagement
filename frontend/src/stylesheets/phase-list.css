@@ -1,0 +1,16 @@
+.phase-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.phase-item a {
+    text-decoration: none;
+}
+
+.phase-item {
+    margin: 10px;
+    font-size: 20px;
+    background-color: #f9f4f4;
+    padding: 20px;
+    color: #2f3d7e;
+}

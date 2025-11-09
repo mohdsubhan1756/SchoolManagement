@@ -1,0 +1,532 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.menu-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 220px;
+  background-color: #2f3d7e;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-color: #888 transparent;
+  scrollbar-width: none;
+  z-index: 1000;
+}
+
+.menu-header {
+  width: 100%;
+  background-color: #22306a;
+  color: #faeaeb;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  padding: 15px 0;
+  z-index: 1010;
+  border-bottom: 2px solid #1a2652;
+}
+
+.logout-btn {
+  border: none;
+  background-color: transparent;
+  font-size: 20px;
+  background-color: rgb(154, 57, 57);
+  color: #faeaeb;
+  padding: 10px 50px;
+  border-radius: 10px;
+}
+
+menu ul {
+  padding: 0;
+  margin: 0;
+}
+
+menu ul li {
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgb(113, 113, 113);
+}
+
+li {
+  list-style-type: none;
+}
+
+menu a {
+  display: flex;
+  align-items: center;
+  color: #faeaeb;
+  text-decoration: none;
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+menu a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.menu button {
+  width: 100%;
+  padding: 10px 15px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+menu button:hover {
+  background-color: #c0392b;
+}
+
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 5px;
+  right: 5px;
+  font-size: 24px;
+  color: #faeaeb;
+  background-color: #2f3d7e;
+  padding: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.main {
+  padding: 0;
+  margin-left: 220px;
+  min-height: 100vh;
+  background-color: #f4f4f9;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.input-field {
+  margin: 20px 0;
+}
+
+.class-list li {
+  background-color: #ffffff;
+  margin: 10px;
+  padding: 15px 25px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #333;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.class-list li:hover {
+  background-color: #2f3d7e;
+  color: #fff;
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.class-list a {
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #333;
+  margin-top: 20px;
+}
+
+h1.error {
+  color: #e74c3c;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.profile-card {
+  background: linear-gradient(135deg, #ffffff, #f9f9f9);
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  transition: transform 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profile-name {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.profile-role {
+  font-size: 1.1rem;
+  color: #666;
+  font-style: italic;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.profile-icon {
+  font-size: 1.5rem;
+  color: #4b7bec;
+}
+
+.profile-item h2 {
+  font-size: 1.2rem;
+  color: #555;
+  margin: 0;
+  text-align: left;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-container p {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 2s linear infinite;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-table th,
+.dashboard-table td {
+  text-align: center;
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+table th {
+  background-color: #4CAF50;
+  color: white;
+  font-size: 1rem;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+table tr select,
+table tr input {
+  font-size: 14px;
+  padding: 0;
+  border: none;
+  height: 40px;
+}
+
+.todo-list {
+  width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.todo-input {
+  display: flex;
+}
+
+.task-item {
+  display: flex;
+}
+
+.todo-list h1 {
+  text-align: center;
+  color: #4CAF50;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.todo-list input[type="text"] {
+  width: calc(100% - 120px);
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.todo-list input[type="text"]:focus {
+  border-color: #4CAF50;
+}
+
+.todo-list button {
+  padding: 10px 20px;
+  margin-left: 10px;
+  font-size: 1rem;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.todo-list button:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+}
+
+.todo-list button:active {
+  transform: translateY(0);
+}
+
+.todo-list ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+.todo-list li:hover {
+  background-color: #f9f9f9;
+}
+
+.todo-list span {
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.todo-list button {
+  background: none;
+  color: #e74c3c;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.todo-list button:hover {
+  color: #c0392b;
+}
+
+@media (max-width: 480px) {
+
+  h1 {
+    font-size: 1rem;
+  }
+
+  /* table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+    width: 100%;
+  }
+
+  table tr {
+    margin-bottom: 15px;
+  }
+
+  table th {
+    display: none;
+  }
+
+  table td {
+    text-align: right;
+  }
+
+  table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 50%;
+    padding-left: 15px;
+    font-weight: bold;
+    text-align: left;
+  } */
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  .main {
+    padding: 15px;
+    margin: 0 0;
+    padding: 10px;
+    min-height: 100vh;
+  }
+
+  form {
+    margin: 0;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  #form-heading {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .menu-container {
+    transform: translateX(-100%);
+  }
+
+  .menu-container.open {
+    transform: translateX(0);
+  }
+
+  menu ul li {
+    margin: 10px 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .class-list li {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+
+  .profile-card {
+    padding: 20px;
+  }
+
+  .profile-name {
+    font-size: 1.8rem;
+  }
+
+  .profile-item h2 {
+    font-size: 1rem;
+  }
+
+  .profile-icon {
+    font-size: 1.2rem;
+  }
+
+  table {
+    font-size: 0.8rem;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+
+  .submit-btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+
+  .submit-btn {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+
+  .todo-list input[type="text"] {
+    width: calc(100% - 90px);
+  }
+
+  .todo-list button {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+
+  .todo-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .todo-list button {
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,92 @@
+.download-button {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.download-button button {
+    background-color: #2f3d7e;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.download-button button:hover {
+    background-color: #1a2a59;
+    transform: scale(1.05);
+}
+
+.students-table {
+    /* width: 100%; */
+    width: 40vw;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.students-table th,
+.students-table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.students-table th {
+    background-color: #2f3d7e;
+    color: #faeaeb;
+    font-size: 16px;
+}
+
+.students-table td {
+    font-size: 14px;
+    color: #333;
+}
+
+.students-table tbody tr:hover {
+    background-color: #f1f1f1;
+    transform: translateY(-2px);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.students-table tr {
+    transition: transform 0.5s ease;
+}
+
+.hover-row {
+    background-color: #fffae5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hover-row td {
+    text-align: center;
+}
+
+.hover-row a {
+    text-decoration: none;
+    color: #2f3d7e;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.hover-row a:hover {
+    background-color: #2f3d7e;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .students-table {
+        width: 90vw;
+    }
+}
